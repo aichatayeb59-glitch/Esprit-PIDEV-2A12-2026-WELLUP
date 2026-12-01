@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WELLUP - Inscription</title>
+    <link rel="stylesheet" href="../../css/wellup.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="index.html">WELL<span>UP</span></a>
+    <nav aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="register.html" class="active">Inscription</a>
+        <a href="login.html">Connexion</a>
+    </nav>
+</header>
+<div class="page">
+<main class="auth-card">
+    <h1>Créer un compte <span class="brand">WELLUP</span></h1>
+    <p class="subtitle">Rejoignez-nous pour suivre votre activité physique.</p>
+    <form id="registerForm" method="post" action="register.php" novalidate>
+        <div class="row">
+            <div class="field">
+                <label for="nom">Nom</label>
+                <input type="text" id="nom" name="nom" autocomplete="family-name" minlength="2" maxlength="60" required>
+                <small class="error" aria-live="polite"></small>
+            </div>
+            <div class="field">
+                <label for="prenom">Prénom</label>
+                <input type="text" id="prenom" name="prenom" autocomplete="given-name" minlength="2" maxlength="60" required>
+                <small class="error" aria-live="polite"></small>
+            </div>
+        </div>
+        <div class="field">
+            <label for="username">Nom d'utilisateur</label>
+            <input type="text" id="username" name="username" autocomplete="username" minlength="3" maxlength="30" required>
+            <small class="error" aria-live="polite"></small>
+        </div>
+        <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" maxlength="120" required>
+            <small class="error" aria-live="polite"></small>
+        </div>
+        <div class="field">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
+            <div class="strength" aria-label="Force du mot de passe"><span id="strengthBar"></span></div>
+            <small class="error" aria-live="polite"></small>
+        </div>
+        <div class="field">
+            <label for="confirm_password">Confirmer le mot de passe</label>
+            <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" required>
+            <small class="error" aria-live="polite"></small>
+        </div>
+        <button type="submit" class="btn">S'inscrire</button>
+        <p class="alt">Déjà inscrit ? <a href="login.html">Se connecter</a></p>
+    </form>
+</main>
+</div>
+<footer class="footer">© 2026 WELLUP - Santé et bien-être</footer>
+<script src="../../js/register.js"></script>
+</body>
+</html>
