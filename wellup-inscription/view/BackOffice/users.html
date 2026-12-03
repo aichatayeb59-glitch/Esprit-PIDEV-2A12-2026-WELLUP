@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WELLUP - Administration : utilisateurs</title>
+    <link rel="stylesheet" href="../../css/wellup-admin.css">
+</head>
+<body>
+<header class="topbar">
+    <h1>WELLUP <span>Admin</span></h1>
+    <nav aria-label="Navigation administration">
+        <a href="users.html" class="active">Utilisateurs</a>
+        <a href="../FrontOffice/index.html">Voir le site</a>
+    </nav>
+    <span class="count">2 utilisateur(s)</span>
+</header>
+<main class="content">
+    <h2>Liste des utilisateurs</h2>
+    <p class="subtitle">Maquette statique : les données ci-dessous sont des exemples.</p>
+    <label for="searchUsers">Rechercher un utilisateur</label>
+    <input type="search" id="searchUsers" placeholder="Nom, e-mail ou username…">
+    <div class="table-wrap">
+    <table id="usersTable">
+        <thead>
+            <tr><th>#</th><th>Nom</th><th>Prénom</th><th>Username</th><th>E-mail</th><th>Rôle</th><th>Inscrit le</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>Ben Ali</td><td>Sara</td><td>sara.ba</td><td>sara@example.com</td><td><span class="badge badge-admin">admin</span></td><td>2026-11-20 10:12:00</td></tr>
+            <tr><td>2</td><td>Trabelsi</td><td>Omar</td><td>omar_t</td><td>omar@example.com</td><td><span class="badge badge-user">user</span></td><td>2026-11-24 18:40:00</td></tr>
+        </tbody>
+    </table>
+    </div>
+</main>
+<script src="../../js/admin.js"></script>
+</body>
+</html>

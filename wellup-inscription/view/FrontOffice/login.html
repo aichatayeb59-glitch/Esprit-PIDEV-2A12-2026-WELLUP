@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WELLUP - Connexion</title>
+    <link rel="stylesheet" href="../../css/wellup.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="index.html">WELL<span>UP</span></a>
+    <nav aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="register.html">Inscription</a>
+        <a href="login.html" class="active">Connexion</a>
+    </nav>
+</header>
+<div class="page">
+<main class="auth-card">
+    <h1>Bienvenue sur <span class="brand">WELLUP</span></h1>
+    <p class="subtitle">Connectez-vous pour retrouver votre espace.</p>
+    <form id="loginForm" method="post" action="login.php">
+        <div class="field">
+            <label for="identity">E-mail ou nom d'utilisateur</label>
+            <input type="text" id="identity" name="identity" autocomplete="username" required>
+        </div>
+        <div class="field">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn">Se connecter</button>
+        <p class="alt">Pas encore de compte ? <a href="register.html">Créer un compte</a></p>
+    </form>
+    <p class="subtitle" style="margin-top:16px;font-size:.82rem">Maquette HTML : le traitement PHP de connexion sera ajouté dans une prochaine partie.</p>
+</main>
+</div>
+<footer class="footer">© 2026 WELLUP - Santé et bien-être</footer>
+</body>
+</html>
