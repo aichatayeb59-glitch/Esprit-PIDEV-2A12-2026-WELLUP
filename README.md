@@ -38,7 +38,7 @@ The application follows the **Model-View-Controller (MVC)** architecture. It sep
 
 | Member | Module |
 |---|---|
-| Youssef | User Management (Registration, Login, Profile and Account Management) |
+| Youssef | User Management (Registration, Login, Profile and Account Management) + Subscriptions & Payments (Offers, Subscriptions, manual D17 payment with admin confirmation, Invoices) |
 | Salsabil | Hydration Tracking (Water Consumption, Goals and History) |
 | Mouheb | Physical Activity Tracking (Activities, Duration and Progress) |
 | Anes | Mental Well-being (Mood Tracking and Emotional History) |
