@@ -1,0 +1,84 @@
+/* style.css : identité visuelle WELLUP (inspirée de la maquette ref.jpg), la même sur toutes les pages.
+   Toutes les couleurs sont dans les variables ci-dessous : pour changer une couleur, on la change ici. */
+:root {
+    --vert-fonce: #17532F;       /* couleur principale : titres, boutons, en-têtes de tableaux, « WELL » */
+    --vert-secondaire: #379862;  /* liseré des cartes, focus, « UP » */
+    --vert-pastel: #EAF7EE;      /* lignes alternées, étiquettes, survols */
+    --fond: #F8FAF9;             /* arrière-plan général (blanc cassé) */
+    --blanc: #FFFFFF;            /* cartes, formulaires et tableaux */
+    --texte: #333333;
+    --bordure: #E5E7EB;
+    --rouge: #9F322F;            /* erreurs et suppressions */
+    --arrondi: 14px;             /* coins des cartes et des tableaux */
+    --ombre: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.6; background: var(--fond); color: var(--texte); }
+
+
+header { max-width: 1000px; margin: 0 auto; padding: 25px 20px 15px; border-bottom: 1px solid var(--bordure); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.logo { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: 0.5px; }
+.well { color: var(--vert-fonce); }
+.up { color: var(--vert-secondaire); }
+nav b { margin: 0 4px 0 12px; font-size: 13px; text-transform: uppercase; }
+nav a { display: inline-block; padding: 4px 12px; border-radius: 20px; color: var(--vert-fonce); font-size: 15px; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+nav a:hover { background: var(--vert-pastel); }
+nav a.actif { background: var(--vert-fonce); color: var(--blanc); }
+
+
+main { max-width: 1000px; margin: 0 auto; padding: 25px 20px 40px; }
+.pastille { display: inline-block; padding: 3px 14px; border-radius: 20px; background: var(--vert-fonce); color: var(--blanc); font-size: 14px; font-weight: 600; }
+.titre-page { margin: 12px 0 5px; font-size: 34px; line-height: 1.2; }
+.sous-titre { margin: 0 0 25px; font-size: 17px; opacity: 0.8; }
+h2, h3 { color: var(--vert-fonce); }
+h3 { margin: 0 0 12px; font-size: 20px; }
+
+
+.carte { background: var(--blanc); border: 1px solid var(--bordure); border-left: 4px solid var(--vert-secondaire); border-radius: var(--arrondi); padding: 22px 26px; margin: 0 0 30px; box-shadow: var(--ombre); }
+.bandeau { color: var(--vert-fonce); }
+.liste { margin: 0 0 35px; overflow-x: auto; }   /* overflow : sur téléphone, le tableau défile sur le côté */
+.liste h3 { font-size: 24px; }
+
+
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 20px; }
+label { display: block; font-weight: 600; margin-bottom: 14px; }
+input, select, textarea { display: block; width: 100%; margin-top: 6px; padding: 9px 12px; border: 1px solid var(--bordure); border-radius: 8px; background: var(--blanc); color: var(--texte); font: inherit; font-weight: normal; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--vert-secondaire); box-shadow: 0 0 0 3px var(--vert-pastel); }
+textarea { min-height: 90px; }
+.filtre { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+.filtre select { width: auto; margin: 0; }
+
+
+.btn { display: inline-block; padding: 6px 16px; border: 1px solid transparent; border-radius: 8px; background: var(--vert-fonce); color: var(--blanc); font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.2s; }
+.btn:hover { background: var(--vert-secondaire); }
+.btn-secondaire { background: var(--vert-pastel); color: var(--vert-fonce); border-color: var(--vert-secondaire); }
+.btn-secondaire:hover { background: var(--vert-fonce); color: var(--blanc); }
+.btn-supprimer { background: var(--rouge); }
+.btn-supprimer:hover { background: var(--rouge); opacity: 0.85; }
+
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--blanc); border: 1px solid var(--bordure); border-radius: var(--arrondi); overflow: hidden; box-shadow: var(--ombre); }
+th { background: var(--vert-fonce); color: var(--blanc); text-align: left; font-weight: 600; }
+th, td { padding: 14px 16px; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(odd) td { background: var(--vert-pastel); }
+td:last-child { white-space: nowrap; }
+td form { display: inline; }
+.badge { padding: 2px 8px; border-radius: 6px; background: var(--vert-pastel); color: var(--vert-fonce); font-family: Consolas, "Courier New", monospace; font-size: 14px; }
+tr:nth-child(odd) .badge { background: var(--blanc); }   /* sur une ligne pastel, l'étiquette passe en blanc */
+
+
+.message, .erreurs { background: var(--blanc); border: 1px solid var(--bordure); border-left: 4px solid var(--vert-secondaire); border-radius: var(--arrondi); padding: 14px 22px; margin-bottom: 25px; box-shadow: var(--ombre); }
+.message { color: var(--vert-fonce); font-weight: 600; }
+.erreurs { border-left-color: var(--rouge); color: var(--rouge); }
+.message:empty, .erreurs:empty { display: none; }
+
+
+@media (max-width: 700px) {
+    header { padding: 15px 12px 10px; }
+    nav b { display: block; margin: 6px 0 0; }
+    main { padding: 18px 12px 30px; }
+    .titre-page { font-size: 26px; }
+    .carte { padding: 16px 18px; }
+    th, td { padding: 10px 12px; }
+}
