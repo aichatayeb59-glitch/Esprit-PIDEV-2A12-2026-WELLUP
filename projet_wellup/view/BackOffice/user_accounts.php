@@ -13,49 +13,77 @@ $users = $userModel->getAllUsers();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WELLUP - BackOffice Comptes</title>
-    <link rel="stylesheet" href="../../css/wellup.css">
+    <title>Comptes utilisateurs | WELLUP Admin</title>
+    <link rel="stylesheet" href="../../assets/css/wellup.css">
 </head>
-<body>
-    <header class="navbar admin-nav">
-        <div class="logo">WELLUP • BackOffice</div>
+<body class="back">
+    <div id="preloader"><div class="spinner"></div></div>
+
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="user_accounts.php"><span class="brand-dot"></span> WELL<span>UP</span></a>
         <nav>
-            <a href="user_accounts.php" class="active">Comptes Utilisateurs</a>
-            <a href="../FrontOffice/user_space.php">Voir FrontOffice</a>
-            <a href="../FrontOffice/logout.php" class="btn-logout">Déconnexion</a>
+            <p class="sidebar-title">Utilisateurs</p>
+            <a href="user_accounts.php" class="active">Comptes utilisateurs</a>
+            <p class="sidebar-title">Conseils bien-être</p>
+            <a href="ajouter_conseil.php">Ajouter un conseil</a>
+            <a href="modifier_conseil.php">Modifier un conseil</a>
+            <p class="sidebar-title">Front Office</p>
+            <a href="../FrontOffice/index.php">Accueil FrontOffice</a>
+            <a href="../FrontOffice/conseils.php#conseils">Voir les conseils</a>
+            <a href="../FrontOffice/conseils.php#conseils-ia">Conseils IA</a>
         </nav>
-    </header>
+    </aside>
+    <div class="overlay" data-overlay></div>
 
-    <main class="container">
-        <div class="table-box">
-            <h2>Gestion des comptes utilisateurs</h2>
-            <p>Consultation des profils enregistrés sur la plateforme de suivi d'activité physique.</p>
+    <main class="main-wrapper">
+        <header class="topbar">
+            <button type="button" class="btn btn-primary btn-sm" data-sidebar-toggle>&#9776; Menu</button>
+            <div class="topbar-right">
+                <span class="badge">Administrateur</span>
+                <a class="btn btn-outline btn-sm" href="../FrontOffice/index.php">Quitter l'admin</a>
+                <a class="btn btn-danger btn-sm" href="../FrontOffice/logout.php">Déconnexion</a>
+            </div>
+        </header>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nom & Prénom</th>
-                        <th>Username</th>
-                        <th>Email</th>
-                        <th>Rôle</th>
-                        <th>Date d'inscription</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($users as $u): ?>
+        <div class="admin-content">
+            <div class="page-head">
+                <h1>Gestion des comptes utilisateurs</h1>
+                <p class="muted">Consultation des profils enregistrés sur la plateforme WELLUP.</p>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
                         <tr>
-                            <td><?= (int)$u['id'] ?></td>
-                            <td><?= htmlspecialchars($u['nom'] . ' ' . $u['prenom']) ?></td>
-                            <td><?= htmlspecialchars($u['username']) ?></td>
-                            <td><?= htmlspecialchars($u['email']) ?></td>
-                            <td><?= htmlspecialchars($u['role']) ?></td>
-                            <td><?= htmlspecialchars($u['created_at'] ?? 'N/A') ?></td>
+                            <th>ID</th>
+                            <th>Nom &amp; Prénom</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Rôle</th>
+                            <th>Date d'inscription</th>
                         </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($users as $u): ?>
+                            <tr>
+                                <td><?= (int)$u['id'] ?></td>
+                                <td><?= htmlspecialchars($u['nom'] . ' ' . $u['prenom']) ?></td>
+                                <td><?= htmlspecialchars($u['username']) ?></td>
+                                <td><?= htmlspecialchars($u['email']) ?></td>
+                                <td><span class="tag"><?= htmlspecialchars($u['role']) ?></span></td>
+                                <td><?= htmlspecialchars($u['created_at'] ?? 'N/A') ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
+
+        <footer class="admin-footer">
+            <p class="muted">&copy; 2026 WELLUP — Administration Back Office</p>
+        </footer>
     </main>
+
+    <script src="../../assets/js/main.js"></script>
 </body>
 </html>

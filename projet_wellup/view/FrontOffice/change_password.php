@@ -39,5 +39,5 @@ frontHeader('WELLUP - Changer le mot de passe', 'profile');
         </form>
     </div>
 </main>
-<script src="../../js/profile.js"></script>
+
 <?php frontFooter(); ?>

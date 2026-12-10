@@ -4,17 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WELLUP - Mon Profil</title>
-    <link rel="stylesheet" href="../../css/wellup.css">
+    <link rel="stylesheet" href="../../assets/css/wellup.css">
 </head>
-<body>
+<body class="front">
+    <div id="preloader"><div class="spinner"></div></div>
+
     <header class="navbar">
-        <a href="index.html" class="logo">WELLUP • Suivi Physique</a>
-        <nav>
-            <a href="index.html">Accueil</a>
-            <a href="user_space.html">Tableau de bord</a>
-            <a href="profile.html" class="active">Mon Profil</a>
-        </nav>
+        <div class="navbar-inner">
+            <a href="index.html" class="brand"><span class="brand-dot"></span> WELL<span>UP</span></a>
+            <button class="nav-toggle" type="button" aria-label="Menu" data-nav-toggle>&#9776;</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Accueil</a>
+                <a href="conseils.html">Conseils</a>
+                <a href="user_space.html">Tableau de bord</a>
+                <a href="activites.html">Activités &amp; Progrès</a>
+                <a href="profile.html" class="active">Mon Profil</a>
+                <a href="../BackOffice/user_accounts.html" class="nav-admin">BackOffice</a>
+            </nav>
+        </div>
     </header>
+
     <main class="container">
         <div class="profile-box">
             <h2>Informations du Profil</h2>
@@ -26,13 +35,18 @@
                 <p><strong>Rôle :</strong> user</p>
             </div>
             <div class="actions">
-                <a href="edit_profile.html" class="btn">Modifier le profil</a>
+                <a href="edit_profile.html" class="btn btn-primary">Modifier le profil</a>
                 <a href="change_password.html" class="btn btn-secondary">Changer le mot de passe</a>
             </div>
         </div>
     </main>
-    <footer class="footer">
-        <p>&copy; 2026 WELLUP - Système : Suivi de l'activité physique</p>
+
+    <footer class="site-footer">
+        <div class="container" style="margin:0 auto;">
+            <p>&copy; 2026 WELLUP — Suivi de l'activité physique &amp; Conseils bien-être</p>
+            <p class="muted"><a href="../BackOffice/ajouter_conseil.html">Accéder au Back Office</a></p>
+        </div>
     </footer>
+    <script src="../../assets/js/main.js"></script>
 </body>
 </html>

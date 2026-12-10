@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELLUP - Activités & Progrès</title>
+    <link rel="stylesheet" href="../../assets/css/wellup.css">
+</head>
+<body class="front">
+    <div id="preloader"><div class="spinner"></div></div>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand"><span class="brand-dot"></span> WELL<span>UP</span></a>
+            <button class="nav-toggle" type="button" aria-label="Menu" data-nav-toggle>&#9776;</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Accueil</a>
+                <a href="conseils.html">Conseils</a>
+                <a href="user_space.html">Tableau de bord</a>
+                <a href="activites.html" class="active">Activités &amp; Progrès</a>
+                <a href="profile.html">Mon Profil</a>
+                <a href="../BackOffice/user_accounts.html" class="nav-admin">BackOffice</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <section id="progres" style="margin-bottom:36px;">
+            <div class="page-head">
+                <h1>Suivre mes progrès</h1>
+                <p class="muted">Synthèse de vos séances enregistrées et atteinte de votre objectif bien-être (150 min).</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Séances enregistrées</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">135 min</div>
+                    <div class="stat-label">Durée totale cumulée</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">840 kcal</div>
+                    <div class="stat-label">Énergie estimée dépensée</div>
+                </div>
+            </div>
+
+            <div class="panel" style="max-width:100%;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>Progression vers l'objectif (135 / 150 min)</strong>
+                    <span class="tag">90 %</span>
+                </div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" style="width: 90%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ajouter" style="margin-bottom:36px;">
+            <div class="page-head">
+                <h1>Enregistrer une activité</h1>
+                <p class="muted">Ajoutez une nouvelle séance physique à votre journal personnel.</p>
+            </div>
+
+            <form class="panel" method="post" action="#" id="activiteForm" novalidate>
+                <small class="error-msg" id="activiteError" style="margin-bottom:10px;"></small>
+                <div class="field">
+                    <label for="type_activite">Type d'activité</label>
+                    <input type="text" id="type_activite" name="type_activite" placeholder="Ex : Course à pied, Marche rapide, Natation..." required>
+                </div>
+                <div class="field">
+                    <label for="duree_minutes">Durée (en minutes)</label>
+                    <input type="text" id="duree_minutes" name="duree_minutes" value="30" required>
+                </div>
+                <div class="field">
+                    <label for="intensite">Niveau d'intensité</label>
+                    <select id="intensite" name="intensite">
+                        <option value="Faible">Faible</option>
+                        <option value="Modérée" selected>Modérée</option>
+                        <option value="Élevée">Élevée</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="date_seance">Date de la séance</label>
+                    <input type="text" id="date_seance" name="date_seance" value="2026-12-03" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Enregistrer l'activité</button>
+                    <a href="user_space.html" class="btn btn-outline">Retour au tableau de bord</a>
+                </div>
+            </form>
+        </section>
+
+        <section id="historique">
+            <div class="page-head">
+                <h2>Historique de mes séances</h2>
+            </div>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Activité</th>
+                            <th>Durée</th>
+                            <th>Intensité</th>
+                            <th>Calories</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026-12-02</td>
+                            <td><strong>Course à pied</strong></td>
+                            <td>45 min</td>
+                            <td><span class="tag">Élevée</span></td>
+                            <td>405 kcal</td>
+                        </tr>
+                        <tr>
+                            <td>2026-11-30</td>
+                            <td><strong>Marche rapide</strong></td>
+                            <td>30 min</td>
+                            <td><span class="tag">Modérée</span></td>
+                            <td>180 kcal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container" style="margin:0 auto;">
+            <p>&copy; 2026 WELLUP — Suivi de l'activité physique &amp; Conseils bien-être</p>
+            <p class="muted"><a href="../BackOffice/ajouter_conseil.html">Accéder au Back Office</a></p>
+        </div>
+    </footer>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>

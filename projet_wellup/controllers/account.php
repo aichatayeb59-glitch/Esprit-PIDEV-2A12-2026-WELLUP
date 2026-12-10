@@ -3,14 +3,16 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../models/UserModel.php';
 
 $userModel = new UserModel($pdo);
 
 function currentUserOrLogout(UserModel $userModel): array {
     if (!isset($_SESSION['user_id'])) {
-        header('Location: login.php');
+        $loginPage = (strpos($_SERVER['SCRIPT_NAME'] ?? '', '/BackOffice/') !== false)
+            ? '../FrontOffice/login.php' : 'login.php';
+        header('Location: ' . $loginPage);
         exit;
     }
 
@@ -18,7 +20,9 @@ function currentUserOrLogout(UserModel $userModel): array {
     if (!$user) {
         session_unset();
         session_destroy();
-        header('Location: login.php');
+        $loginPage = (strpos($_SERVER['SCRIPT_NAME'] ?? '', '/BackOffice/') !== false)
+            ? '../FrontOffice/login.php' : 'login.php';
+        header('Location: ' . $loginPage);
         exit;
     }
 

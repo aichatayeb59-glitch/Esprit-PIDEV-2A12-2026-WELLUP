@@ -1,43 +1,48 @@
-# WELLUP - Suivi de l'activité physique (Partie 4 : Profil et gestion du compte)
+# WELLUP — Plateforme Unifiée (Comptes, Activités Physiques & Conseils Bien-être)
 
-## Description du projet
-Application web de suivi d'activité physique permettant aux utilisateurs de gérer leur profil, leur mot de passe, et d'accéder à leurs fonctionnalités principales (*Enregistrer une activité, Enregistrer la durée, Consulter les activités, Suivre les progrès*), organisée en **FrontOffice** et **BackOffice** (avec versions PHP et maquettes HTML).
-
-## Structure des dossiers
+## Architecture du projet `projet_wellup_corrige/`
 ```text
-projet_wellup/
+projet_wellup_corrige/
+├── config.php
 ├── config/
+│   ├── config.php
 │   └── database.php
 ├── controllers/
-│   └── account.php
-├── css/
-│   └── wellup.css
-├── js/
-│   └── profile.js
+│   ├── account.php
+│   ├── ActiviteController.php
+│   └── ConseilController.php
 ├── models/
-│   └── UserModel.php
+│   ├── UserModel.php
+│   ├── ActiviteModel.php
+│   └── Conseil.php
 ├── sql/
-│   └── users.sql
+│   └── wellup.sql
+├── assets/
+│   ├── css/
+│   │   └── wellup.css
+│   └── js/
+│       └── main.js
 ├── view/
 │   ├── FrontOffice/
-│   │   ├── index.php
+│   │   ├── index.php / index.html
 │   │   ├── layout.php
-│   │   ├── user_space.php
-│   │   ├── profile.php
-│   │   ├── edit_profile.php
-│   │   ├── change_password.php
-│   │   ├── index.html
-│   │   ├── user_space.html
-│   │   ├── profile.html
-│   │   ├── edit_profile.html
-│   │   └── change_password.html
+│   │   ├── user_space.php / user_space.html
+│   │   ├── activites.php / activites.html
+│   │   ├── conseils.php / conseils.html
+│   │   ├── login.php
+│   │   ├── register.php
+│   │   ├── logout.php
+│   │   ├── profile.php / profile.html
+│   │   ├── edit_profile.php / edit_profile.html
+│   │   └── change_password.php / change_password.html
 │   └── BackOffice/
-│       ├── user_accounts.php
-│       └── user_accounts.html
+│       ├── user_accounts.php / user_accounts.html
+│       ├── ajouter_conseil.php / ajouter_conseil.html
+│       └── modifier_conseil.php / modifier_conseil.html
 └── README.md
 ```
 
 ## Installation
-1. Importer `sql/users.sql` dans phpMyAdmin ou MySQL.
-2. Configurer les accès BDD dans `config/database.php`.
-3. Déployer `projet_wellup` sur votre serveur local (`htdocs` ou `www`).
+1. Importer `sql/wellup.sql` dans phpMyAdmin ou MySQL (crée les tables `users`, `activites` et `conseils`).
+2. Vérifier les paramètres MySQL dans `config/config.php`.
+3. Déployer le dossier `projet_wellup_corrige` dans `htdocs` (XAMPP) ou `www` (WampServer).
