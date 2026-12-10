@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conseils bien-être | WELLUP</title>
+    <link rel="stylesheet" href="../../assets/css/wellup.css">
+</head>
+<body class="front">
+    <div id="preloader"><div class="spinner"></div></div>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand"><span class="brand-dot"></span> WELL<span>UP</span></a>
+            <button class="nav-toggle" type="button" aria-label="Menu" data-nav-toggle>&#9776;</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Accueil</a>
+                <a href="conseils.html" class="active">Conseils</a>
+                <a href="user_space.html">Tableau de bord</a>
+                <a href="activites.html">Activités &amp; Progrès</a>
+                <a href="profile.html">Mon Profil</a>
+                <a href="../BackOffice/user_accounts.html" class="nav-admin">BackOffice</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <section id="conseils">
+            <div class="page-head">
+                <h1>Conseils bien-être</h1>
+                <p class="muted">Retrouvez nos conseils pour prendre soin de vous au quotidien.</p>
+            </div>
+
+            <div class="filter">
+                <label for="filtre-categorie"><strong>Catégorie :</strong></label>
+                <select id="filtre-categorie" style="max-width:260px;">
+                    <option value="">Toutes</option>
+                    <option>Nutrition</option>
+                    <option>Hydratation</option>
+                    <option>Sommeil</option>
+                    <option>Sport</option>
+                    <option>Stress</option>
+                    <option>Mental</option>
+                </select>
+            </div>
+
+            <div class="grid" id="liste-conseils">
+                <article class="card" data-categorie="Nutrition">
+                    <span class="tag">Nutrition</span>
+                    <h3>Mangez cinq fruits et légumes par jour</h3>
+                    <p>Variez les couleurs dans votre assiette pour faire le plein de vitamines et de fibres.</p>
+                    <p class="muted small">Ajouté le 12/11/2026</p>
+                </article>
+                <article class="card" data-categorie="Hydratation">
+                    <span class="tag">Hydratation</span>
+                    <h3>Buvez 1,5 L d'eau par jour</h3>
+                    <p>Gardez une bouteille à portée de main et buvez régulièrement, même sans soif.</p>
+                    <p class="muted small">Ajouté le 10/11/2026</p>
+                </article>
+                <article class="card" data-categorie="Sommeil">
+                    <span class="tag">Sommeil</span>
+                    <h3>Gardez des horaires de coucher réguliers</h3>
+                    <p>Couchez-vous et levez-vous à heures fixes pour améliorer la qualité de votre sommeil.</p>
+                    <p class="muted small">Ajouté le 08/11/2026</p>
+                </article>
+                <article class="card" data-categorie="Sport">
+                    <span class="tag">Sport</span>
+                    <h3>30 minutes de marche rapide</h3>
+                    <p>Une activité modérée quotidienne protège le cœur et améliore l'humeur.</p>
+                    <p class="muted small">Ajouté le 05/11/2026</p>
+                </article>
+                <article class="card" data-categorie="Stress">
+                    <span class="tag">Stress</span>
+                    <h3>Pratiquez la respiration profonde</h3>
+                    <p>Inspirez 4 secondes, retenez 4 secondes, expirez 6 secondes. Répétez cinq fois.</p>
+                    <p class="muted small">Ajouté le 03/11/2026</p>
+                </article>
+                <article class="card" data-categorie="Mental">
+                    <span class="tag">Mental</span>
+                    <h3>Notez trois choses positives chaque soir</h3>
+                    <p>Ce petit rituel de gratitude aide à relativiser et à booster le moral.</p>
+                    <p class="muted small">Ajouté le 01/11/2026</p>
+                </article>
+            </div>
+
+            <div class="empty" id="aucun-conseil" hidden>
+                <p>Aucun conseil dans cette catégorie pour le moment.</p>
+            </div>
+        </section>
+
+        <section id="conseils-ia" style="margin-top:48px">
+            <div class="page-head">
+                <h1>Conseils IA</h1>
+                <p class="muted">Choisissez un objectif, nous vous proposons des conseils adaptés.</p>
+            </div>
+
+            <div class="filter" id="objectifs">
+                <button type="button" class="btn btn-outline" data-objectif="Sommeil">Mieux dormir</button>
+                <button type="button" class="btn btn-outline" data-objectif="Stress">Réduire le stress</button>
+                <button type="button" class="btn btn-outline" data-objectif="Sport">Bouger plus</button>
+                <button type="button" class="btn btn-outline" data-objectif="Nutrition">Mieux manger</button>
+                <button type="button" class="btn btn-outline" data-objectif="Hydratation">Bien m'hydrater</button>
+                <button type="button" class="btn btn-outline" data-objectif="Mental">Booster mon moral</button>
+            </div>
+
+            <div class="result-box" id="resultat-ia" hidden>
+                <h2 id="resultat-titre"></h2>
+                <div class="grid" id="resultat-liste"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container" style="margin:0 auto;">
+            <p>&copy; 2026 WELLUP — Suivi de l'activité physique &amp; Conseils bien-être</p>
+            <p class="muted"><a href="../BackOffice/ajouter_conseil.html">Accéder au Back Office</a></p>
+        </div>
+    </footer>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>

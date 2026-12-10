@@ -46,5 +46,5 @@ frontHeader('WELLUP - Modifier le profil', 'profile');
         </form>
     </div>
 </main>
-<script src="../../js/profile.js"></script>
+
 <?php frontFooter(); ?>
