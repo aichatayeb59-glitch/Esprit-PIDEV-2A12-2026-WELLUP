@@ -6,6 +6,7 @@
 require_once __DIR__ . '/../Models/Conseil.php';
 require_once __DIR__ . '/../Models/Categorie.php';
 require_once __DIR__ . '/../Models/Astuce.php';
+require_once __DIR__ . '/../Models/AssistantIA.php';
 
 class ConseilController
 {
@@ -107,45 +108,65 @@ class ConseilController
         $this->render('conseils', ['title' => 'Conseils de bien-être', 'conseils' => Conseil::all(), 'astuces' => Astuce::groupedByConseil()]);
     }
 
+    /** Page du chatbot « Conseils IA » (l'historique est gardé en session). */
     public function ia(): void
     {
-        $categorie = (int)($_POST['categorie_id'] ?? ($_GET['categorie_id'] ?? 0));
-        $categorieNom = '';
-        $recommandations = [];
-        $erreur = null;
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->checkCsrf();
-            $cat = $categorie > 0 ? Categorie::find($categorie) : null;
-            if (!$cat) {
-                $erreur = 'Veuillez choisir un objectif bien-être dans la liste.';
-            } else {
-                $categorieNom = $cat['nom'];
-                $recommandations = $this->genererRecommandationsSimulees($categorie);
-            }
-        }
-
         $this->render('conseil_ia', [
             'title' => 'Conseils IA',
-            'categorie' => $categorie,
-            'categorieNom' => $categorieNom,
-            'recommandations' => $recommandations,
-            'erreur' => $erreur,
-            'submitted' => $_SERVER['REQUEST_METHOD'] === 'POST',
+            'historique' => $_SESSION['chat']['messages'] ?? [],
         ]);
     }
 
-    /**
-     * Génération SIMULÉE : aucune API IA n'est fournie (cf. cahier des charges §9).
-     * Remplacer cette méthode par l'appel à l'API/au modèle choisi par l'équipe.
-     */
-    private function genererRecommandationsSimulees(int $categorie): array
+    /** Reçoit un message (POST, appelé en AJAX) et renvoie la réponse de l'assistant en JSON. */
+    public function iaMessage(): void
     {
-        $result = [];
-        foreach (Conseil::byCategorie($categorie, 3) as $c) {
-            $result[] = ['titre' => $c['titre'], 'texte' => $c['contenu']];
+        header('Content-Type: application/json; charset=utf-8');
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
+            http_response_code(400);
+            echo json_encode(['erreur' => 'Requête invalide.']);
+            return;
         }
-        return $result;
+        // Validation PHP du message : obligatoire, 1 à 500 caractères.
+        $message = trim($_POST['message'] ?? '');
+        if ($message === '') {
+            http_response_code(422);
+            echo json_encode(['erreur' => 'Veuillez écrire un message.']);
+            return;
+        }
+        if (mb_strlen($message) > 500) {
+            http_response_code(422);
+            echo json_encode(['erreur' => 'Le message ne doit pas dépasser 500 caractères.']);
+            return;
+        }
+
+        $chat = $_SESSION['chat'] ?? ['etat' => [], 'messages' => []];
+
+        // RÈGLE MÉTIER 10 : 30 messages maximum par conversation (anti-abus).
+        $nbUser = count(array_filter($chat['messages'], fn($x) => $x['role'] === 'user'));
+        if ($nbUser >= 30) {
+            http_response_code(429);
+            echo json_encode(['erreur' => 'Limite de 30 messages atteinte. Cliquez sur « Nouvelle conversation ».']);
+            return;
+        }
+        $res = AssistantIA::repondre($message, $chat['etat'], Categorie::all(), Conseil::all(), Astuce::groupedByConseil());
+
+        $chat['etat'] = $res['etat'];
+        $chat['messages'][] = ['role' => 'user', 'text' => $message];
+        $chat['messages'][] = ['role' => 'bot'] + $res['reponse'];
+        $chat['messages'] = array_slice($chat['messages'], -80); // on garde les 80 derniers (≈ 40 échanges)
+        $_SESSION['chat'] = $chat;
+
+        echo json_encode($res['reponse'], JSON_UNESCAPED_UNICODE);
+    }
+
+    /** Vide la conversation. */
+    public function iaReset(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->checkCsrf();
+            unset($_SESSION['chat']);
+        }
+        $this->redirect('ia');
     }
 
     /* ---------- Espace administrateur ---------- */

@@ -1,48 +1,34 @@
 <?php require __DIR__ . '/_header.php'; ?>
 <div class="page-head">
     <h1>Conseils IA</h1>
-    <p>Choisissez un objectif et recevez des recommandations personnalisées.</p>
+    <p>Discutez avec l'assistant WELLUP : dites-lui votre objectif et il vous répond avec des conseils et des astuces.</p>
 </div>
 
-<form method="post" action="index.php?action=ia" class="panel form form--inline" data-validate novalidate>
-    <input type="hidden" name="csrf" value="<?= $e($csrf) ?>">
-    <div class="field">
-        <label for="categorie">Mon objectif bien-être</label>
-        <select id="categorie" name="categorie_id" data-label="L'objectif" required>
-            <option value="">— Choisir —</option>
-            <?php foreach ($categories as $cat): ?>
-                <option value="<?= (int)$cat['id'] ?>" <?= (int)$categorie === (int)$cat['id'] ? 'selected' : '' ?>><?= $e($cat['nom']) ?></option>
-            <?php endforeach; ?>
-        </select>
+<section class="chat" id="chat"
+         data-url="index.php?action=ia_message"
+         data-csrf="<?= $e($csrf) ?>"
+         data-history="<?= $e(json_encode($historique, JSON_UNESCAPED_UNICODE)) ?>"
+         data-categories="<?= $e(json_encode(array_column($categories, 'nom'), JSON_UNESCAPED_UNICODE)) ?>">
+    <div class="chat__bar">
+        <span class="chat__title"><span class="chat__dot"></span> Assistant WELLUP</span>
+        <form method="post" action="index.php?action=ia_reset" onsubmit="return confirm('Effacer la conversation ?');">
+            <input type="hidden" name="csrf" value="<?= $e($csrf) ?>">
+            <button type="submit" class="btn btn--ghost btn--sm">Nouvelle conversation</button>
+        </form>
     </div>
-    <button type="submit" class="btn btn--primary">Obtenir mes recommandations</button>
-</form>
 
-<?php if (!empty($erreur)): ?>
-    <div class="alert alert--error"><?= $e($erreur) ?></div>
-<?php endif; ?>
+    <div class="chat__profil" id="chatProfil" hidden></div>
+    <div class="chat__log" id="chatLog" aria-live="polite"></div>
+    <div class="chat__chips" id="chatChips"></div>
 
-<section class="result" aria-live="polite">
-    <h2>Mes recommandations</h2>
-    <?php if (!empty($recommandations)): ?>
-        <div class="grid">
-            <?php foreach ($recommandations as $r): ?>
-                <article class="card card--ia">
-                    <span class="badge badge--dark"><?= $e($categorieNom) ?></span>
-                    <h3><?= $e($r['titre']) ?></h3>
-                    <p><?= nl2br($e($r['texte'])) ?></p>
-                </article>
-            <?php endforeach; ?>
-        </div>
-    <?php elseif (!empty($submitted) && empty($erreur)): ?>
-        <div class="empty">
-            <p>Aucune recommandation n'est disponible pour cet objectif pour le moment.</p>
-        </div>
-    <?php else: ?>
-        <div class="empty">
-            <p>Vos recommandations apparaîtront ici après avoir choisi un objectif.</p>
-        </div>
-    <?php endif; ?>
-    <p class="note">Recommandations générées en mode simulé (aucune API IA connectée pour l'instant).</p>
+    <form class="chat__form" id="chatForm" novalidate>
+        <input type="text" id="chatInput" maxlength="500" autocomplete="off"
+               placeholder="Ex. : je dors mal, j'ai 10 minutes, je veux bouger…" aria-label="Votre message">
+        <button type="submit" class="btn btn--primary" id="chatSend">Envoyer</button>
+    </form>
+    <small class="error chat__error" id="chatError" hidden></small>
 </section>
+<p class="note">Assistant en mode simulé : il s'appuie sur les conseils et astuces de la base de données (aucune API IA connectée).</p>
+
+<script src="assets/js/chat.js"></script>
 <?php require __DIR__ . '/_footer.php'; ?>
