@@ -19,6 +19,8 @@ if (isset($_GET['as']) && in_array($_GET['as'], ['admin', 'user'], true)) {
 $routes = [
     'index'     => 'index',
     'ia'        => 'ia',
+    'ia_message' => 'iaMessage',
+    'ia_reset'  => 'iaReset',
     'admin'     => 'admin',
     'ajouter'   => 'ajouter',
     'modifier'  => 'modifier',
