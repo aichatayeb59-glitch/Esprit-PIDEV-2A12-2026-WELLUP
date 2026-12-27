@@ -15,7 +15,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.6; background: var(--fond); color: var(--texte); }
 
-
+/* En-tête : logo WELLUP à gauche, menu à droite, fine ligne grise en dessous */
 header { max-width: 1000px; margin: 0 auto; padding: 25px 20px 15px; border-bottom: 1px solid var(--bordure); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .logo { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: 0.5px; }
 .well { color: var(--vert-fonce); }
@@ -25,7 +25,7 @@ nav a { display: inline-block; padding: 4px 12px; border-radius: 20px; color: va
 nav a:hover { background: var(--vert-pastel); }
 nav a.actif { background: var(--vert-fonce); color: var(--blanc); }
 
-
+/* Haut de page : pastille « Module 04 », grand titre et sous-titre */
 main { max-width: 1000px; margin: 0 auto; padding: 25px 20px 40px; }
 .pastille { display: inline-block; padding: 3px 14px; border-radius: 20px; background: var(--vert-fonce); color: var(--blanc); font-size: 14px; font-weight: 600; }
 .titre-page { margin: 12px 0 5px; font-size: 34px; line-height: 1.2; }
@@ -33,13 +33,13 @@ main { max-width: 1000px; margin: 0 auto; padding: 25px 20px 40px; }
 h2, h3 { color: var(--vert-fonce); }
 h3 { margin: 0 0 12px; font-size: 20px; }
 
-
+/* Cartes blanches avec un liseré vert à gauche ; listes : un titre puis le tableau */
 .carte { background: var(--blanc); border: 1px solid var(--bordure); border-left: 4px solid var(--vert-secondaire); border-radius: var(--arrondi); padding: 22px 26px; margin: 0 0 30px; box-shadow: var(--ombre); }
 .bandeau { color: var(--vert-fonce); }
 .liste { margin: 0 0 35px; overflow-x: auto; }   /* overflow : sur téléphone, le tableau défile sur le côté */
 .liste h3 { font-size: 24px; }
 
-
+/* Formulaires */
 .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 20px; }
 label { display: block; font-weight: 600; margin-bottom: 14px; }
 input, select, textarea { display: block; width: 100%; margin-top: 6px; padding: 9px 12px; border: 1px solid var(--bordure); border-radius: 8px; background: var(--blanc); color: var(--texte); font: inherit; font-weight: normal; }
@@ -48,7 +48,7 @@ textarea { min-height: 90px; }
 .filtre { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
 .filtre select { width: auto; margin: 0; }
 
-
+/* Boutons : principal vert foncé, secondaire vert pastel, suppression rouge */
 .btn { display: inline-block; padding: 6px 16px; border: 1px solid transparent; border-radius: 8px; background: var(--vert-fonce); color: var(--blanc); font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.2s; }
 .btn:hover { background: var(--vert-secondaire); }
 .btn-secondaire { background: var(--vert-pastel); color: var(--vert-fonce); border-color: var(--vert-secondaire); }
@@ -56,24 +56,50 @@ textarea { min-height: 90px; }
 .btn-supprimer { background: var(--rouge); }
 .btn-supprimer:hover { background: var(--rouge); opacity: 0.85; }
 
-
+/* Tableaux : coins arrondis, en-tête vert foncé, lignes alternées blanc / vert pastel */
 table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--blanc); border: 1px solid var(--bordure); border-radius: var(--arrondi); overflow: hidden; box-shadow: var(--ombre); }
 th { background: var(--vert-fonce); color: var(--blanc); text-align: left; font-weight: 600; }
 th, td { padding: 14px 16px; border-bottom: 1px solid var(--bordure); vertical-align: top; }
 tr:last-child td { border-bottom: none; }
 tr:nth-child(odd) td { background: var(--vert-pastel); }
 td:last-child { white-space: nowrap; }
-td form { display: inline; }
+td form, nav form { display: inline; }
 .badge { padding: 2px 8px; border-radius: 6px; background: var(--vert-pastel); color: var(--vert-fonce); font-family: Consolas, "Courier New", monospace; font-size: 14px; }
 tr:nth-child(odd) .badge { background: var(--blanc); }   /* sur une ligne pastel, l'étiquette passe en blanc */
 
-
+/* Messages : carte blanche avec liseré vert (succès) ou rouge (erreurs), cachés quand ils sont vides */
 .message, .erreurs { background: var(--blanc); border: 1px solid var(--bordure); border-left: 4px solid var(--vert-secondaire); border-radius: var(--arrondi); padding: 14px 22px; margin-bottom: 25px; box-shadow: var(--ombre); }
 .message { color: var(--vert-fonce); font-weight: 600; }
 .erreurs { border-left-color: var(--rouge); color: var(--rouge); }
 .message:empty, .erreurs:empty { display: none; }
 
+/* Métiers avancés : alerte, indicateurs, graphique du stress et répartition des émotions */
+.alerte { background: var(--blanc); border: 1px solid var(--rouge); border-left-width: 4px; border-radius: var(--arrondi); padding: 14px 22px; margin-bottom: 25px; box-shadow: var(--ombre); }
+.alerte b { color: var(--rouge); }
+.indicateurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 20px; }
+.indicateurs p { margin: 0; }
+.indicateurs .chiffre { font-size: 44px; font-weight: 800; line-height: 1.2; color: var(--vert-fonce); }
+.chiffre small { font-size: 18px; font-weight: 600; }
+.indicateurs .tendance { font-size: 22px; font-weight: 700; line-height: 2.4; color: var(--vert-fonce); }
+.graphique { display: flex; gap: 4px; }
+.jour { flex: 1; min-width: 0; text-align: center; font-size: 13px; }
+.zone { height: 170px; padding-top: 22px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 1px solid var(--texte); }
+.zone > span { line-height: 20px; margin-top: -20px; }
+.zone .barre { width: 100%; max-width: 24px; border-radius: 4px 4px 0 0; }
+.barre { background: var(--vert-secondaire); }
+.barre.elevee { background: var(--rouge); }
+.part { width: 45%; }
+.part .barre { height: 12px; border-radius: 0 4px 4px 0; }
+.legende { margin: 12px 0 0; font-size: 14px; opacity: 0.8; }
 
+/* Impression du bilan : on garde les couleurs des barres et on cache le menu et les boutons */
+@media print {
+    nav, .btn, .message, .erreurs { display: none; }
+    body { background: var(--blanc); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .carte, .liste, .alerte { break-inside: avoid; }
+}
+
+/* Téléphone et petite tablette : marges réduites, titres du menu sur leur propre ligne */
 @media (max-width: 700px) {
     header { padding: 15px 12px 10px; }
     nav b { display: block; margin: 6px 0 0; }
@@ -81,4 +107,5 @@ tr:nth-child(odd) .badge { background: var(--blanc); }   /* sur une ligne pastel
     .titre-page { font-size: 26px; }
     .carte { padding: 16px 18px; }
     th, td { padding: 10px 12px; }
+    .jour small { display: block; font-size: 10px; writing-mode: vertical-rl; margin: 4px auto 0; }
 }

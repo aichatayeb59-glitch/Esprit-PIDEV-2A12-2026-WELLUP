@@ -1,12 +1,12 @@
-// script.js : contrôles de saisie avant l'envoi des formulaires (attribut onsubmit dans affichage.php).
+// script.js : contrôles de saisie avant l'envoi des formulaires (attribut onsubmit dans les vues).
 // Si une fonction renvoie false, le formulaire n'est pas envoyé. Les mêmes contrôles sont refaits en PHP.
 
-
+// Renvoie la valeur (sans espaces autour) du champ qui a cet id
 function valeur(id) {
     return document.getElementById(id).value.trim();
 }
 
-
+// Affiche les erreurs en haut de la page et renvoie true s'il n'y en a aucune
 function afficherErreurs(erreurs) {
     const zone = document.getElementById('erreurs');
     zone.innerHTML = erreurs.join('<br>');
@@ -31,6 +31,7 @@ function verifierJournal() {
     if (valeur('titre') == '') { erreurs.push('Le titre est obligatoire.'); }
     if (valeur('commentaire') == '') { erreurs.push('Le commentaire est obligatoire.'); }
     if (valeur('date_journal') == '') { erreurs.push('La date du journal est obligatoire.'); }
+    else if (valeur('date_journal') > document.getElementById('date_journal').max) { erreurs.push('La date du journal ne doit pas être dans le futur.'); }
     return afficherErreurs(erreurs);
 }
 
@@ -40,7 +41,7 @@ function verifierConnexion() {
     return afficherErreurs(erreurs);
 }
 
-
+// Demande une confirmation : confirm() renvoie true si l'utilisateur clique sur OK
 function confirmerSuppression(element) {
     return confirm('Voulez-vous vraiment supprimer ' + element + ' ?');
 }
